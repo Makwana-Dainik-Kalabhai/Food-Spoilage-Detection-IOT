@@ -1,0 +1,160 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// Set the LCD address to 0x27 for a 16x2 display
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Define component pins
+const int mq4AnalogPin = A0;  // MQ-4 sensor connected to analog pin A0
+const int buzzerPin = 8;      // Buzzer connected to digital pin 8
+
+// Variables for Google Sheets output
+unsigned long lastSerialOutput = 0;
+const unsigned long serialOutputInterval = 5000;
+
+const int warmUpTime = 30;  // 30 seconds warm-up
+int secondsElapsed = 0;
+unsigned long previousMillis = 0;
+bool warmUpComplete = false;
+
+void setup() {
+  Serial.begin(9600);  // Initialize serial communication
+
+  // Initialize the LCD
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Food Spoilage");
+  lcd.setCursor(0, 1);
+  lcd.print("Detector...");
+  delay(2000);
+  lcd.clear();
+
+  // Set buzzer pin as an output
+  pinMode(buzzerPin, OUTPUT);
+  digitalWrite(buzzerPin, LOW);
+
+  lcd.setCursor(0, 0);
+  lcd.print("MQ-4 Warming Up");
+  lcd.setCursor(0, 1);
+  lcd.print("Time: 00 sec");
+
+  // Start timing
+  previousMillis = millis();
+  
+  Serial.println("WARMUP_START");
+}
+
+void loop() {
+  if (!warmUpComplete) {
+    // --- WARM-UP PHASE ---
+    unsigned long currentMillis = millis();
+
+    if (currentMillis - previousMillis >= 1000) {
+      previousMillis = currentMillis;
+      secondsElapsed++;
+
+      // Update LCD
+      lcd.setCursor(0, 1);
+      lcd.print("Time: ");
+      if (secondsElapsed < 10) {
+        lcd.print("0");
+      }
+      lcd.print(secondsElapsed);
+      lcd.print(" sec");
+
+      // Send warmup status to serial
+      Serial.print("WARMUP:");
+      Serial.println(secondsElapsed);
+
+      // Check if warm-up is complete
+      if (secondsElapsed >= warmUpTime) {
+        warmUpComplete = true;
+        
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Sensor Ready!");
+        lcd.setCursor(0, 1);
+        lcd.print("Reading values...");
+        
+        delay(2000);
+        lcd.clear();
+        
+        Serial.println("READY");
+      }
+    }
+  } else {
+    // Check for commands from Python
+    if (Serial.available() > 0) {
+      String command = Serial.readStringUntil('\n');
+      command.trim();
+      if (command == "CLEAR_LCD") {
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Program Stopped");
+        lcd.setCursor(0, 1);
+        lcd.print("By User");
+        delay(2000);
+        lcd.clear();
+        Serial.println("LCD_CLEARED");
+        while(1); // Stop the program
+      }
+    }
+
+    // Read the analog value from the MQ-4 sensor
+    int sensorValue = analogRead(mq4AnalogPin);
+    
+    // Determine status
+    String status;
+    if (sensorValue > 600) {
+      status = "HIGHLY_SPOILED";
+      digitalWrite(buzzerPin, HIGH);
+      delay(5000);
+      digitalWrite(buzzerPin, LOW);
+    } else if (sensorValue > 350) {
+      status = "SPOILED";
+      for (int i = 0; i < 3; i++) {
+        digitalWrite(buzzerPin, HIGH);
+        delay(200);
+        digitalWrite(buzzerPin, LOW);
+        delay(150);
+      }
+    } else if (sensorValue > 200) {
+      status = "USE_SOON";
+      digitalWrite(buzzerPin, HIGH);
+      delay(500);
+      digitalWrite(buzzerPin, LOW);
+    } else {
+      status = "FRESH";
+      digitalWrite(buzzerPin, LOW);
+    }
+    
+    // Update LCD
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    
+    if (status == "HIGHLY_SPOILED") {
+      lcd.print("HIGHLY SPOILED");
+    } else if (status == "SPOILED") {
+      lcd.print("Food is SPOILED");
+    } else if (status == "USE_SOON") {
+      lcd.print("Use Soon");
+    } else {
+      lcd.print("Food is FRESH");
+    }
+    
+    lcd.setCursor(0, 1);
+    lcd.print("Val:");
+    lcd.print(sensorValue);
+    lcd.print("  ");
+    
+    // Send data to Python continuously (every loop iteration)
+    // Format: DATA:value,status
+    Serial.print("DATA:");
+    Serial.print(sensorValue);
+    Serial.print(",");
+    Serial.println(status);
+    
+    delay(1000);  // Read sensor once per second
+  }
+}

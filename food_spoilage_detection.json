@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "food-spoilage-detection-492616",
+  "private_key_id": "2c76f4e149bfb94a426caff63c9e9bdb6c7cef3d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDAwrubrMF54WE3\nuqDCfbEOOG13H3hl2JmZ1HqqcPgV+vHd026vMq0Q3uYBmlPWJnf9mUMqirGzkqlp\n9sc2yF+O4IEdoIHMT6i6jWdPIMtOflivv4aptyRt3Uxi5XKF2f11ufKM8M4FNXBE\n6h8NwOPhjjAsufNa1ugBWS5WAh6MVsmCNsBr925NLyCA+Yr8B3pXoC59lfVVrMXG\nYvSrAtvFHoWMQjqBisQpRS38dBSBkidLNVJpUOJXdEX2+E9RkVpDA2G9vUJnxDq1\nRcIxIeRwT6AYV6KKjjM9H5fHDzmDJFMYHFmNmYmXqWI2EtF8UZoMwoMZ/QSJrn/f\nMgG92gkdAgMBAAECggEAARl010feXqL+pyiFJdBwg+OmGpZvKfcltFWC6zMm8+RX\nhtIsgNe2jWPhrSndLcAdOEp5S8yfHaZ9GUg5pw7wUWQa0gY9V0kvbcj3fHsNmps1\neq/wxUnXIMB9xz6gLzIPTdTLeyq22IH1uJIa4gnMnIrvRjU7tYC7GAh5lchmgwEx\n9udVWPVn1TkWCAtiCBXP5L0F1BMV/l2m3HlsBKJDqMAXBEV+/l4v8pLK5I9xE1My\nWHDy7y+CW8gb0lqucwQkQTMLHv+pb8w7da0VcDJS7GmObXwqpOw1jlFEzk1you73\nG4TAtSh8HBfOYXZ/A4r0Gbj95F9Gi0Ou5u6UQvS2/QKBgQD7h1hrBqHI9b6gWmgw\nTQvd2RhjDngheVMkjfVh7gzSKzrkRCpNavV4dRjshUNJwMD2v2BnS3cGHdTpjCWa\nKWqCaF+iChRonZMrePeQXlISOjTM5jytdZRR7ZCCpi9hEtqH86n2D7Lby2WfgBYo\n84m+/US4KzLCWLeXonLAUbHZCwKBgQDEL/JL4byng3Z9dXQgj5YhQPNXFBbLm2T6\n2blBVrlLnIbJKrRNnAGyu79RYvaxBnx+LuZ3scAl2oSmM7CZa/V8H5sskL5Uv98c\ncpXAoUEDs6cxinS44+dVyXJe+cz8M3i/Kx3/BABiEVsh2+Adnk6+PovkBfXfedCT\n/UYKRHOPdwKBgQDZ+ioi3iV4vZcM6ixep3aANLKQrapn//eQt0GPM7iCrpoj1fr/\nCpFeacRGvRpaISRY8fL+sYSdlV69Ywn3NqsqBn/SMoALRXuT8gpBX6wqRa0aYPD2\nte3qrkFNJ+3pZ2hg50ZEishK+FLCTkNmC+A01tIl9LHRgQbh7xMZHfNNjwKBgQCr\n9q72Tn7TgksJOzu4EsPwkAL8L/KvM512uANHP2IZ4bDPgewbHwTqCuFu0EUV9G6J\nGEkRX6/iPkEJgcNpJ5U84GNe09zRYoGJaPLUr0PSn9WMeiVHrxSmQHZMw78mzWMo\nhf27+2DulPIBor42l/3DigWKsKLM6PSn01hiRY/ZjwKBgQC9Utg9mC7QhVjMI07A\nNwv5/w7SGQb0mzoqTJwA0sdA9p8WzVMIHUrp6VVh+2rpc95v29GD+bgxNdB36uDM\n908NvFz5zSltG3TC0bHDIL71NZcQL9M0Ww11XS8n1kUhhITOzfCXhMXVT2pisg0b\nOobuDeUJDkJje8qJkl+K2vUu4Q==\n-----END PRIVATE KEY-----\n",
+  "client_email": "food-spoilage-detection@food-spoilage-detection-492616.iam.gserviceaccount.com",
+  "client_id": "106762113865171832128",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/food-spoilage-detection%40food-spoilage-detection-492616.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
